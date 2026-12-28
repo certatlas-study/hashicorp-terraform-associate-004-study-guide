@@ -128,6 +128,7 @@ HashiCorp does not publish objective weights, so this guide does not rank object
 ## Free sample
 
 - **Free sample download on Gumroad** ($0+, pay what you want): 8-page visual quick atlas PDF (A4 and US Letter), 90 original Anki cards, and a CSV: <https://certatlas.gumroad.com/l/terraform-004-sample>
+- **90 free Anki cards on AnkiWeb:** <https://ankiweb.net/shared/info/134890689>
 - **CertAtlas study hub:** <https://certatlas.apps.grok.bot>
 - **CertAtlas store:** <https://certatlas.gumroad.com>
 
