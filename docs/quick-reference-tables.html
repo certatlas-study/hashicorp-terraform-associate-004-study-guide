@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Associate (004) Quick-Reference Tables | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for HashiCorp Terraform Associate 004: Terraform Associate (004) Quick-Reference Tables.">
+<link rel="canonical" href="https://certatlas-study.github.io/hashicorp-terraform-associate-004-study-guide/docs/quick-reference-tables.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · HashiCorp Terraform Associate 004</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html" aria-current="page">Quick reference</a><a href="sample-flashcards.html">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="terraform-associate-004-quick-reference-tables">Terraform Associate (004) Quick-Reference Tables</h1>
+<p>Scannable comparison tables for the HashiCorp Certified: Terraform Associate (004) exam, which tests Terraform 1.12. Use them for review, not as a substitute for the official exam content list. Objective numbers are given so you can find each topic in the official list.</p>
+<p><a href="../index.html">Back to README</a> · <a href="sample-flashcards.html">Sample flashcards</a> · <a href="study-roadmap-4-weeks.html">4-week roadmap</a></p>
+<hr />
+<h2 id="1-infrastructure-as-code-and-providers-objectives-12">1. Infrastructure as Code and providers (Objectives 1–2)</h2>
+<h3 id="why-teams-use-iac-1a1c">Why teams use IaC (1a–1c)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>What it looks like in practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeatable and consistent</td>
+<td>The same configuration produces the same result across development, staging, and production</td>
+</tr>
+<tr>
+<td>Versioned and auditable</td>
+<td>Changes are reviewed in pull requests and can be rolled back through version control</td>
+</tr>
+<tr>
+<td>Automated</td>
+<td>Provisioning becomes a pipeline step instead of manual clicks</td>
+</tr>
+<tr>
+<td>Self-documenting</td>
+<td>The configuration files describe the architecture</td>
+</tr>
+<tr>
+<td>One workflow, many targets</td>
+<td>Providers let one declarative workflow manage public clouds, private clouds, on-premises systems, and SaaS services</td>
+</tr>
+</tbody>
+</table></div>
+<p>Terraform is <strong>declarative</strong>: you describe the desired end state, and Terraform works out the steps to reach it.</p>
+<h3 id="providers-2a2c">Providers (2a–2c)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Example</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>hashicorp/aws</code></td>
+<td>A plugin that translates resource operations into API calls. Terraform core builds the dependency graph and manages state.</td>
+</tr>
+<tr>
+<td><code>required_providers</code></td>
+<td><code>source = "hashicorp/aws"</code>, <code>version = "~&gt; 5.0"</code></td>
+<td>Declared inside the <code>terraform</code> block. <code>source</code> is the registry address; <code>version</code> constrains acceptable versions.</td>
+</tr>
+<tr>
+<td>Pessimistic constraint <code>~&gt;</code></td>
+<td><code>~&gt; 1.0.4</code> allows 1.0.5 and 1.0.10, not 1.1.0; <code>~&gt; 1.1</code> allows 1.2, not 2.0</td>
+<td>Only the right-most component may increase</td>
+</tr>
+<tr>
+<td>Other operators</td>
+<td><code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td>
+<td>Combine several with commas</td>
+</tr>
+<tr>
+<td>Dependency lock file</td>
+<td><code>.terraform.lock.hcl</code></td>
+<td>Written or updated by <code>terraform init</code>; records selected provider versions and checksums. Commit it to version control. It does <strong>not</strong> lock module versions.</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td><code>terraform init -upgrade</code></td>
+<td>Re-selects the newest provider versions allowed by the constraints and updates the lock file</td>
+</tr>
+<tr>
+<td><code>provider</code> block</td>
+<td><code>provider "aws" { region = "us-east-1" }</code></td>
+<td>Configures one provider instance. Optional if the provider needs no settings.</td>
+</tr>
+<tr>
+<td>Multiple configurations</td>
+<td><code>alias = "west"</code>; resource uses <code>provider = aws.west</code></td>
+<td>Use <code>alias</code> for extra configurations of the same provider. Different providers each get their own block.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-terraform-keeps-state-2d">Why Terraform keeps state (2d)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mapping</td>
+<td>Binds each resource address in configuration to the real remote object, such as an instance ID</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Records dependencies so updates and destroys happen in a safe order</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Caches attributes so large configurations do not have to query every object on every run</td>
+</tr>
+</tbody>
+</table></div>
+<p>Default location: <code>terraform.tfstate</code> in the working directory (local backend). State can contain sensitive values in plain text, so protect it and restrict access.</p>
+<p><strong>Provider vs. module:</strong> a provider is a plugin that talks to an API; a module is reusable Terraform configuration. Both are downloaded during <code>init</code>, but only providers are recorded in the lock file.</p>
+<hr />
+<h2 id="2-core-workflow-commands-and-plan-symbols-objective-3">2. Core workflow, commands, and plan symbols (Objective 3)</h2>
+<h3 id="the-workflow-3a">The workflow (3a)</h3>
+<p><strong>Write → Init → Validate → Plan → Apply</strong> (and <strong>Destroy</strong> when infrastructure is no longer needed).</p>
+<p>The day-to-day loop is edit → <code>plan</code> → review → <code>apply</code>. Re-run <code>init</code> when providers, modules, or backend settings change. <code>fmt</code> and <code>validate</code> can run at any point.</p>
+<h3 id="command-reference-3b3g">Command reference (3b–3g)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Key flags and notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terraform init</code></td>
+<td>Configures the backend, downloads providers into <code>.terraform/</code>, installs modules, writes <code>.terraform.lock.hcl</code></td>
+<td><code>-upgrade</code> newest allowed versions · <code>-reconfigure</code> ignore previous backend settings · <code>-migrate-state</code> move existing state to a new backend · <code>-backend=false</code> skip backend setup</td>
+</tr>
+<tr>
+<td><code>terraform validate</code></td>
+<td>Checks syntax and internal consistency (argument names, types, references)</td>
+<td>Needs an initialized directory. Does not call remote APIs, so it cannot confirm credentials or cloud-side limits. <code>-json</code> for machine-readable output.</td>
+</tr>
+<tr>
+<td><code>terraform plan</code></td>
+<td>Refreshes state, compares configuration with state, and shows proposed actions without changing infrastructure</td>
+<td><code>-out=FILE</code> save plan · <code>-destroy</code> plan a destroy · <code>-refresh-only</code> propose state-only updates · <code>-replace=ADDR</code> force replacement · <code>-target=ADDR</code> limit scope (exceptional use)</td>
+</tr>
+<tr>
+<td><code>terraform apply</code></td>
+<td>Executes changes to reach the desired state, then records results in state</td>
+<td>Prompts unless given a saved plan file or <code>-auto-approve</code>. <code>-refresh-only</code> updates state without changing infrastructure.</td>
+</tr>
+<tr>
+<td><code>terraform destroy</code></td>
+<td>Destroys all remote objects managed by the current working directory or workspace</td>
+<td>Equivalent to <code>terraform apply -destroy</code>. Preview with <code>terraform plan -destroy</code>.</td>
+</tr>
+<tr>
+<td><code>terraform fmt</code></td>
+<td>Rewrites files into canonical format and style</td>
+<td><code>-recursive</code> include submodules · <code>-check</code> exit non-zero if changes are needed (CI) · <code>-diff</code> show changes · <code>-write=false</code> do not overwrite</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="plan-symbols">Plan symbols</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Planned action</th>
+<th>Typical cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Create</td>
+<td>A resource is in configuration but not in state</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Update in place</td>
+<td>An argument changed and the provider can modify the existing object</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Destroy</td>
+<td>A resource is in state but no longer in configuration, or a destroy is running</td>
+</tr>
+<tr>
+<td><code>-/+</code></td>
+<td>Replace: destroy, then create</td>
+<td>An argument changed that cannot be updated in place</td>
+</tr>
+<tr>
+<td><code>+/-</code></td>
+<td>Replace: create, then destroy</td>
+<td>Replacement with <code>create_before_destroy</code> enabled</td>
+</tr>
+<tr>
+<td><code>-/+</code> with <code>-replace</code></td>
+<td>Forced replacement</td>
+<td><code>terraform plan -replace=aws_instance.web</code> recreates an object even if configuration is unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Saved plans:</strong> in automation, run <code>terraform plan -out=tfplan</code>, review or approve the file, then <code>terraform apply tfplan</code>. Applying a saved plan does not prompt again and applies exactly the recorded actions.</p>
+<hr />
+<h2 id="3-configuration-building-blocks-objectives-4a4e">3. Configuration building blocks (Objectives 4a–4e)</h2>
+<h3 id="resource-vs-data-blocks-4a4b">Resource vs. data blocks (4a–4b)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th><code>resource</code> block</th>
+<th><code>data</code> block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Declares an object Terraform manages: creates, updates, replaces, destroys</td>
+<td>Reads information about objects defined outside this configuration without managing them</td>
+</tr>
+<tr>
+<td>Address</td>
+<td><code>aws_vpc.main</code></td>
+<td><code>data.aws_ami.ubuntu</code></td>
+</tr>
+<tr>
+<td>In state?</td>
+<td>Yes, bound to the remote object</td>
+<td>Read results are recorded as a snapshot; Terraform never modifies or deletes the object</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Create a VPC, subnet, VM, bucket, or DNS record</td>
+<td>Look up the latest AMI, an existing VPC, or another state file's outputs</td>
+</tr>
+</tbody>
+</table></div>
+<p>References use <code>&lt;RESOURCE TYPE&gt;.&lt;NAME&gt;.&lt;ATTRIBUTE&gt;</code>, for example <code>aws_vpc.main.id</code>. Referencing another resource's attribute creates an <strong>implicit dependency</strong>. <code>count</code> (addresses like <code>aws_instance.web[0]</code>) and <code>for_each</code> (addresses like <code>aws_instance.web["api"]</code>) create multiple instances from one block.</p>
+<h3 id="variables-outputs-and-precedence-4c">Variables, outputs, and precedence (4c)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input variables</td>
+<td>Declared with <code>variable "name" {}</code>; optional <code>type</code>, <code>default</code>, <code>description</code>, <code>sensitive</code>, <code>validation</code>, <code>nullable</code>. Referenced as <code>var.name</code>.</td>
+</tr>
+<tr>
+<td>Missing value</td>
+<td>With no default, Terraform prompts on the CLI or errors if no input is available</td>
+</tr>
+<tr>
+<td>Precedence (lowest to highest)</td>
+<td><code>TF_VAR_name</code> environment variables → <code>terraform.tfvars</code> → <code>*.auto.tfvars</code> → <code>-var</code> / <code>-var-file</code> on the command line</td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td><code>output "name" { value = ... }</code>; shown after apply and readable with <code>terraform output</code>. Expose values to callers, other states (<code>terraform_remote_state</code>), or automation.</td>
+</tr>
+<tr>
+<td><code>sensitive = true</code></td>
+<td>Hides the value in CLI output; it is still stored in state</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="type-system-4d">Type system (4d)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primitive</td>
+<td><code>string</code>, <code>number</code>, <code>bool</code></td>
+</tr>
+<tr>
+<td>Collection</td>
+<td><code>list(&lt;TYPE&gt;)</code> ordered · <code>set(&lt;TYPE&gt;)</code> unordered and unique · <code>map(&lt;TYPE&gt;)</code> string keys; all elements share one type</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td><code>tuple([...])</code> fixed length, type per position · <code>object({...})</code> named attributes, type per attribute</td>
+</tr>
+<tr>
+<td>Special</td>
+<td><code>any</code> placeholder · <code>null</code> means unset, so a default applies</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="expressions-and-functions-4e">Expressions and functions (4e)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Construct</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Template string</td>
+<td><code>"web-${var.env}"</code></td>
+</tr>
+<tr>
+<td>Conditional</td>
+<td><code>var.env == "prod" ? 3 : 1</code></td>
+</tr>
+<tr>
+<td><code>for</code> expression</td>
+<td><code>[for s in var.names : upper(s)]</code> builds a list; <code>{for k, v in var.m : k =&gt; v}</code> builds a map</td>
+</tr>
+<tr>
+<td>Splat</td>
+<td><code>aws_instance.web[*].id</code></td>
+</tr>
+<tr>
+<td><code>dynamic</code> block</td>
+<td>Generates repeated nested blocks from a collection</td>
+</tr>
+<tr>
+<td><code>locals</code></td>
+<td>Named expressions reused in the module, referenced as <code>local.&lt;NAME&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Handy functions: <code>length</code>, <code>merge</code>, <code>concat</code>, <code>flatten</code>, <code>lookup</code>, <code>toset</code>, <code>join</code>, <code>split</code>, <code>format</code>, <code>file</code>, <code>templatefile</code>, <code>jsonencode</code>, <code>yamldecode</code>, <code>cidrsubnet</code>, <code>try</code>, <code>can</code>. Use <code>terraform console</code> to experiment interactively.</p>
+<hr />
+<h2 id="4-dependencies-custom-conditions-and-sensitive-data-objectives-4f4h-new-in-004">4. Dependencies, custom conditions, and sensitive data (Objectives 4f–4h, new in 004)</h2>
+<h3 id="dependencies-and-lifecycle-rules-4f">Dependencies and lifecycle rules (4f)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>How it works</th>
+<th>When to use / watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implicit dependency</td>
+<td>Created automatically when one block references another, e.g. <code>subnet_id = aws_subnet.a.id</code></td>
+<td>Preferred: no extra code needed</td>
+</tr>
+<tr>
+<td><code>depends_on</code></td>
+<td>Explicitly declares a dependency hidden from Terraform because no expression references it</td>
+<td>Only when a real ordering requirement exists without a reference</td>
+</tr>
+<tr>
+<td><code>create_before_destroy</code></td>
+<td>On replacement, creates the new object before destroying the old one (plan shows <code>+/-</code>)</td>
+<td>Reduces downtime; old and new must be able to coexist. The behavior propagates to dependencies.</td>
+</tr>
+<tr>
+<td><code>prevent_destroy</code></td>
+<td>Rejects any plan that would destroy the object while it remains in configuration</td>
+<td>Guard databases and stateful resources</td>
+</tr>
+<tr>
+<td><code>ignore_changes</code></td>
+<td>Ignores drift in listed arguments after creation</td>
+<td>When another process legitimately changes an attribute</td>
+</tr>
+<tr>
+<td><code>replace_triggered_by</code></td>
+<td>Forces replacement when a referenced resource or attribute changes</td>
+<td>Recreate an instance when its bootstrap configuration changes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="custom-conditions-4g">Custom conditions (4g)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Check type</th>
+<th>Where it lives</th>
+<th>When it runs</th>
+<th>On failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable <code>validation</code></td>
+<td><code>validation { condition = ... error_message = ... }</code> inside a <code>variable</code> block</td>
+<td>When the variable value is set</td>
+<td>Error; stops the run</td>
+</tr>
+<tr>
+<td><code>precondition</code></td>
+<td>Inside a <code>lifecycle</code> block of a resource, data source, or output</td>
+<td>Before Terraform creates or changes the object (assumptions)</td>
+<td>Error; stops the run</td>
+</tr>
+<tr>
+<td><code>postcondition</code></td>
+<td>Inside a <code>lifecycle</code> block of a resource or data source</td>
+<td>After the object is created or read (guarantees)</td>
+<td>Error; stops the run</td>
+</tr>
+<tr>
+<td><code>check</code> block</td>
+<td>Top-level <code>check "name" { assert { ... } }</code></td>
+<td>At the end of plan/apply; also for ongoing health checks in HCP Terraform</td>
+<td><strong>Warning only</strong>; does not halt the run</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sensitive-data-4h">Sensitive data (4h)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Effect on state and plans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sensitive = true</code></td>
+<td>Redacts the value in CLI and UI output. Still stored in state and plan files.</td>
+</tr>
+<tr>
+<td>Ephemeral variable (<code>ephemeral = true</code>)</td>
+<td>Available only during the current operation; not stored in state or plan</td>
+</tr>
+<tr>
+<td>Ephemeral resource</td>
+<td>Temporary objects, such as a generated password or a Vault secret read, that are opened and closed during a run and never written to state</td>
+</tr>
+<tr>
+<td>Write-only argument</td>
+<td>Arguments such as <code>password_wo</code> send a value to the provider without persisting it; paired with a <code>*_wo_version</code> argument to trigger updates (Terraform 1.11+)</td>
+</tr>
+<tr>
+<td>Vault</td>
+<td>Keep secrets in Vault and read them at run time instead of hard-coding them in <code>.tf</code> or <code>.tfvars</code> files</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline hygiene: never commit credentials; encrypt state at rest, restrict who can read it, and prefer remote storage with access control.</p>
+<hr />
+<h2 id="5-modules-objective-5">5. Modules (Objective 5)</h2>
+<h3 id="module-sources-5a">Module sources (5a)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Source type</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local path</td>
+<td><code>./modules/network</code></td>
+<td>Must start with <code>./</code> or <code>../</code>. No <code>version</code> argument.</td>
+</tr>
+<tr>
+<td>Terraform Registry</td>
+<td><code>hashicorp/consul/aws</code></td>
+<td>Supports version constraints</td>
+</tr>
+<tr>
+<td>Git / GitHub</td>
+<td><code>git::https://example.com/net.git?ref=v1.2.0</code></td>
+<td>Pin with <code>?ref=</code>; <code>//</code> selects a subdirectory</td>
+</tr>
+<tr>
+<td>HTTP, S3, GCS, Mercurial</td>
+<td><code>https://example.com/net.zip</code></td>
+<td>Archives are downloaded and unpacked during <code>init</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scope-use-and-versions-5b5d">Scope, use, and versions (5b–5d)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable scope</td>
+<td>A child module sees only its own input variables; the caller passes values as arguments in the <code>module</code> block</td>
+</tr>
+<tr>
+<td>Reading child values</td>
+<td>The root module reads a child's outputs as <code>module.&lt;NAME&gt;.&lt;OUTPUT&gt;</code>, not its resources directly</td>
+</tr>
+<tr>
+<td>Providers</td>
+<td>Pass non-default provider configurations explicitly with <code>providers = { aws = aws.west }</code></td>
+</tr>
+<tr>
+<td>Meta-arguments</td>
+<td><code>count</code>, <code>for_each</code>, and <code>depends_on</code> also work on <code>module</code> blocks</td>
+</tr>
+<tr>
+<td>Versions</td>
+<td><code>version</code> works for registry modules only. Module selections are not stored in <code>.terraform.lock.hcl</code>; <code>init</code> picks the newest version satisfying the constraint, so pin with an exact or pessimistic constraint.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-state-management-objective-6">6. State management (Objective 6)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Key facts</th>
+<th>Distinctions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6a · Local backend</td>
+<td>Default backend; stores <code>terraform.tfstate</code> on local disk, with the previous state kept as <code>terraform.tfstate.backup</code></td>
+<td>Fine for solo learning; risky for teams without shared storage or central access control</td>
+</tr>
+<tr>
+<td>6b · State locking</td>
+<td>If the backend supports it, Terraform locks state automatically during operations that could write state; if the lock cannot be acquired, the operation stops</td>
+<td><code>-lock=false</code> disables locking (not recommended). <code>terraform force-unlock LOCK_ID</code> removes a stuck lock; use it only for your own lock when automatic unlock failed.</td>
+</tr>
+<tr>
+<td>6c · Remote state</td>
+<td>A nested <code>backend "&lt;TYPE&gt;" {}</code> inside the <code>terraform</code> block selects remote storage</td>
+<td>Only one <code>backend</code> block; backend settings cannot use variables. After changing backends, run <code>init -migrate-state</code>. Partial configuration can be supplied with <code>-backend-config</code>.</td>
+</tr>
+<tr>
+<td>6d · Drift</td>
+<td>Real infrastructure changed outside Terraform. Plan and apply refresh state first, then propose changes to bring reality back to configuration.</td>
+<td><code>plan -refresh-only</code> shows how state would change; <code>apply -refresh-only</code> updates state only. <code>ignore_changes</code> can accept known external changes.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>State vs. backend:</strong> state is the data; the backend is where and how that data is stored and whether operations are locked. When using HCP Terraform, state is stored in the workspace; do not add a <code>backend</code> block alongside a <code>cloud</code> block.</p>
+<hr />
+<h2 id="7-maintaining-infrastructure-objective-7">7. Maintaining infrastructure (Objective 7)</h2>
+<h3 id="import-and-state-commands-7a7b">Import and state commands (7a–7b)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Import method</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import</code> block (Terraform 1.5+)</td>
+<td>Declarative: <code>import { to = aws_instance.web, id = "i-0123..." }</code>. Planned and applied like other changes, reviewable in version control, supports <code>for_each</code>.</td>
+</tr>
+<tr>
+<td><code>-generate-config-out=FILE</code></td>
+<td>Used with <code>terraform plan</code> to generate configuration for imported resources that have no matching <code>resource</code> block. The target file must not already exist.</td>
+</tr>
+<tr>
+<td><code>terraform import ADDR ID</code></td>
+<td>Legacy CLI command that imports one object into state. The <code>resource</code> block must already exist; it does not generate configuration.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>State command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terraform state list</code></td>
+<td>Lists resource addresses tracked in state</td>
+</tr>
+<tr>
+<td><code>terraform state show ADDR</code></td>
+<td>Shows the attributes of one resource instance in state</td>
+</tr>
+<tr>
+<td><code>terraform state mv SRC DST</code></td>
+<td>Moves or renames an item in state without destroying it</td>
+</tr>
+<tr>
+<td><code>terraform state rm ADDR</code></td>
+<td>Removes an item from state but leaves the real object untouched</td>
+</tr>
+<tr>
+<td><code>terraform state pull</code> / <code>push</code></td>
+<td>Downloads state locally / uploads a local state copy to the backend</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modern refactoring: <code>moved</code> blocks record renames in configuration, and <code>removed</code> blocks (with <code>lifecycle { destroy = false }</code>) forget resources without destroying them.</p>
+<h3 id="verbose-logging-7c">Verbose logging (7c)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TF_LOG</code></td>
+<td>Enables logs on stderr. Levels, most to least verbose: <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code>, <code>WARN</code>, <code>ERROR</code>. <code>JSON</code> gives trace-level logs as JSON lines.</td>
+</tr>
+<tr>
+<td><code>TF_LOG_CORE</code></td>
+<td>Logs only Terraform core</td>
+</tr>
+<tr>
+<td><code>TF_LOG_PROVIDER</code></td>
+<td>Logs only provider plugins</td>
+</tr>
+<tr>
+<td><code>TF_LOG_PATH</code></td>
+<td>Appends logs to a file; has no effect unless <code>TF_LOG</code> (or core/provider logging) is also set</td>
+</tr>
+</tbody>
+</table></div>
+<p>Turn logging on for crashes, unexpected provider errors, or suspected bugs, not routine runs. Logs can contain sensitive values, so handle saved log files carefully and disable logging afterwards (<code>unset TF_LOG</code>).</p>
+<hr />
+<h2 id="8-hcp-terraform-objective-8">8. HCP Terraform (Objective 8)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8a · Workspaces and runs</td>
+<td>An HCP Terraform workspace holds one configuration's settings, variables, state history, and run history. Runs follow plan → policy check → apply, executed remotely by default. Workflows: VCS-driven, CLI-driven, API-driven.</td>
+</tr>
+<tr>
+<td>8b · Collaboration and governance</td>
+<td>Teams with workspace permissions; private registry for shared modules and providers; policy enforcement (Sentinel or OPA) with advisory, soft-mandatory, and hard-mandatory levels; health assessments (drift detection and continuous validation); variable sets</td>
+</tr>
+<tr>
+<td>8c · Workspaces and projects (new in 004)</td>
+<td>Projects group workspaces; team permissions granted at project level are inherited by its workspaces. Variable sets apply shared variables to an organization, selected projects, or selected workspaces. Run triggers queue a run in one workspace after a successful apply in a source workspace.</td>
+</tr>
+<tr>
+<td>8d · Integration</td>
+<td><code>terraform login</code> stores an API token for CLI integration. Connect with a <code>cloud</code> block (organization and workspaces) or the <code>remote</code> backend. VCS connections trigger runs on commits; dynamic provider credentials use OIDC so runs avoid long-lived static secrets.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>One side</th>
+<th>Other side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI workspace vs. HCP Terraform workspace</td>
+<td><code>terraform workspace new dev</code> keeps multiple states in one backend or working directory</td>
+<td>A managed unit with its own variables, state, permissions, and runs</td>
+</tr>
+<tr>
+<td>Execution modes</td>
+<td>Remote (default): runs in HCP Terraform · Agent: runs inside your network through agents</td>
+<td>Local: runs on your machine while HCP Terraform stores state and history</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-common-confusable-pairs">9. Common confusable pairs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fmt</code> vs. <code>validate</code></td>
+<td>Rewrites files to canonical style</td>
+<td>Reports whether configuration is valid</td>
+</tr>
+<tr>
+<td><code>init</code> vs. <code>init -upgrade</code></td>
+<td>Prefers versions already in the lock file</td>
+<td>Selects the newest allowed versions</td>
+</tr>
+<tr>
+<td><code>resource</code> vs. <code>data</code></td>
+<td>Manages an object</td>
+<td>Reads an existing object</td>
+</tr>
+<tr>
+<td><code>sensitive</code> vs. ephemeral</td>
+<td>Hides a value in CLI output; still in state</td>
+<td>Not stored in state or plan when used correctly</td>
+</tr>
+<tr>
+<td><code>check</code> vs. <code>precondition</code></td>
+<td>Failure is a warning</td>
+<td>Failure is an error</td>
+</tr>
+<tr>
+<td>Implicit dependency vs. <code>depends_on</code></td>
+<td>Inferred from references</td>
+<td>Declared explicitly for hidden dependencies</td>
+</tr>
+<tr>
+<td>Local vs. remote backend</td>
+<td>State file on disk</td>
+<td>State stored in a shared remote system</td>
+</tr>
+<tr>
+<td>Refresh-only vs. normal apply</td>
+<td>Updates state to match reality</td>
+<td>Changes infrastructure to match configuration</td>
+</tr>
+<tr>
+<td><code>import</code> block vs. CLI import</td>
+<td>Declarative and shown in a plan</td>
+<td>Legacy one-object command</td>
+</tr>
+<tr>
+<td><code>moved</code> vs. <code>removed</code></td>
+<td>Changes an address in state</td>
+<td>Stops managing an object</td>
+</tr>
+<tr>
+<td><code>cloud</code> vs. <code>backend</code></td>
+<td>HCP Terraform integration</td>
+<td>State storage configuration</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by HashiCorp, Inc. or IBM. "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc. Original study content only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by HashiCorp, Inc. or IBM.</strong> "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published Terraform Associate (004) exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/hashicorp-terraform-associate-004-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>

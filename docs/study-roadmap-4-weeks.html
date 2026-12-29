@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Associate (004) 4-Week Study Roadmap | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for HashiCorp Terraform Associate 004: Terraform Associate (004) 4-Week Study Roadmap.">
+<link rel="canonical" href="https://certatlas-study.github.io/hashicorp-terraform-associate-004-study-guide/docs/study-roadmap-4-weeks.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · HashiCorp Terraform Associate 004</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html">Quick reference</a><a href="sample-flashcards.html">Sample flashcards</a><a href="study-roadmap-4-weeks.html" aria-current="page">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="terraform-associate-004-4-week-study-roadmap">Terraform Associate (004) 4-Week Study Roadmap</h1>
+<p>A practical plan for preparing for HashiCorp Certified: Terraform Associate (004), which tests Terraform 1.12, in four weeks. It walks through all 8 objectives and 37 sub-objectives, and pairs concept review and hands-on practice with daily spaced repetition.</p>
+<p><a href="../index.html">Back to README</a> · <a href="quick-reference-tables.html">Quick-reference tables</a> · <a href="sample-flashcards.html">Sample flashcards</a></p>
+<hr />
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Open the official Terraform Associate 004 exam content list</strong> on HashiCorp's developer site and use it as your checklist. Tick off each sub-objective as you can explain it without notes. The same checklist is in the <a href="../index.html">README</a>.</li>
+<li><strong>Install Terraform</strong> (1.12 or a compatible version) and use a free practice target, such as a local provider (<code>local</code>, <code>random</code>, <code>tls</code>) or a free-tier cloud account, so you can run real commands.</li>
+<li><strong>Pick a daily time budget.</strong> This plan assumes about <strong>1.5–2 hours per study day</strong>, six days a week, with one lighter review day. If you have more or less time, keep the proportions and stretch or compress the calendar.</li>
+<li><strong>Set up spaced repetition.</strong> Use any flashcard app that schedules reviews (for example Anki). Review due cards at the <strong>start</strong> of every session, before learning new material.</li>
+<li><strong>Keep a miss log.</strong> Write down every concept you get wrong, with the objective. Your final week is built around this log.</li>
+</ul>
+<h3 id="how-the-time-is-split">How the time is split</h3>
+<p>HashiCorp does not publish objective weights, so this plan gives more days to objectives with more sub-objectives and more hands-on commands, and makes sure the four sub-objectives added in 004 (4f, 4g, 4h, 8c) get dedicated time.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Sub-objectives</th>
+<th>Main days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Infrastructure as Code (IaC) with Terraform</td>
+<td>3</td>
+<td>Week 1, Day 1</td>
+</tr>
+<tr>
+<td>2. Terraform fundamentals</td>
+<td>4</td>
+<td>Week 1, Days 2–3</td>
+</tr>
+<tr>
+<td>3. Core Terraform workflow</td>
+<td>7</td>
+<td>Week 1, Days 4–6</td>
+</tr>
+<tr>
+<td>4. Terraform configuration</td>
+<td>8</td>
+<td>Week 2, Days 1–5</td>
+</tr>
+<tr>
+<td>5. Terraform modules</td>
+<td>4</td>
+<td>Week 2, Day 6 and Week 3, Day 1</td>
+</tr>
+<tr>
+<td>6. Terraform state management</td>
+<td>4</td>
+<td>Week 3, Days 2–3</td>
+</tr>
+<tr>
+<td>7. Maintain infrastructure with Terraform</td>
+<td>3</td>
+<td>Week 3, Days 4–5</td>
+</tr>
+<tr>
+<td>8. HCP Terraform</td>
+<td>4</td>
+<td>Week 3, Day 6 and Week 4, Days 1–2</td>
+</tr>
+<tr>
+<td>Mixed review and practice</td>
+<td>—</td>
+<td>Week 4, Days 3–6, plus weekly review days</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each week ends with a lighter <strong>review day</strong> for catching up and clearing due flashcards.</p>
+<h3 id="daily-session-template-about-90120-minutes">Daily session template (about 90–120 minutes)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Time</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Spaced review</td>
+<td>15–25 min</td>
+<td>Review all due flashcards. Say the answer before revealing it.</td>
+</tr>
+<tr>
+<td>2. Concept study</td>
+<td>30–45 min</td>
+<td>Read the day's topics; take short notes in your own words.</td>
+</tr>
+<tr>
+<td>3. Hands-on</td>
+<td>20–30 min</td>
+<td>Run the day's commands or edit a small configuration and read the output.</td>
+</tr>
+<tr>
+<td>4. Active recall and miss log</td>
+<td>15–20 min</td>
+<td>Close your notes and explain what you learned. Use the <a href="sample-flashcards.html">sample flashcards</a>, add cards for anything you could not recall, and update your miss log.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="week-1--iac-providers-and-the-core-workflow-objectives-13">Week 1 · IaC, providers, and the core workflow (Objectives 1–3)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+<th>Study tasks</th>
+<th>Hands-on / recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Objective 1 (1a–1c)</td>
+<td>What IaC is; advantages of IaC patterns (repeatability, versioning, automation, documentation); how Terraform manages multi-cloud, hybrid, and service-agnostic workflows; declarative vs. imperative</td>
+<td>Objective 1 flashcards</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Objective 2 (2a–2b)</td>
+<td>Providers as plugins; <code>required_providers</code>, <code>source</code>, and version constraints including <code>~&gt;</code>; the dependency lock file <code>.terraform.lock.hcl</code>; <code>init -upgrade</code></td>
+<td>Write a <code>terraform</code> block with <code>required_providers</code>; run <code>init</code> and inspect the lock file</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Objective 2 (2c–2d)</td>
+<td>The <code>provider</code> block and <code>alias</code> for multiple configurations; multiple providers in one configuration; why Terraform keeps state (mapping, metadata, performance) and why state needs protection</td>
+<td>Configure two provider aliases; Objective 2 flashcards</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Objective 3 (3a–3c)</td>
+<td>The workflow write → init → validate → plan → apply; what <code>init</code> does and its flags (<code>-upgrade</code>, <code>-reconfigure</code>, <code>-migrate-state</code>); what <code>validate</code> checks and what it cannot check</td>
+<td>Run <code>init</code> and <code>validate</code> on a valid and a deliberately broken configuration</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Objective 3 (3d–3e)</td>
+<td><code>plan</code> and its flags (<code>-out</code>, <code>-destroy</code>, <code>-refresh-only</code>, <code>-replace</code>); saved plans; <code>apply</code>, approval prompts, and <code>-auto-approve</code>; plan symbols <code>+</code>, <code>~</code>, <code>-</code>, <code>-/+</code>, <code>+/-</code></td>
+<td>Create a saved plan and apply it; change an argument and identify the symbol</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Objective 3 (3f–3g)</td>
+<td><code>destroy</code> and <code>plan -destroy</code>; <code>prevent_destroy</code>; <code>fmt</code> and its flags (<code>-recursive</code>, <code>-check</code>, <code>-diff</code>); style conventions beyond formatting</td>
+<td>Run <code>destroy</code>; misformat a file and run <code>fmt -check -diff</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Review</td>
+<td>Revisit Week 1 misses; redraw the workflow from memory</td>
+<td>All due cards</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>End-of-week check:</strong> You can explain what each core command reads and changes, and you can read plan symbols without notes.</p>
+<hr />
+<h2 id="week-2--configuration-including-the-new-004-topics-objective-4-then-modules-objective-5">Week 2 · Configuration, including the new 004 topics (Objective 4), then modules (Objective 5)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+<th>Study tasks</th>
+<th>Hands-on / recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4a–4b</td>
+<td><code>resource</code> vs. <code>data</code> blocks; resource addresses; attribute and cross-resource references; implicit dependencies; <code>count</code> and <code>for_each</code></td>
+<td>Reference one resource from another and view the dependency in the plan</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4c–4d</td>
+<td>Input variables and outputs; variable precedence (<code>TF_VAR_</code>, <code>terraform.tfvars</code>, <code>*.auto.tfvars</code>, <code>-var</code>/<code>-var-file</code>); <code>sensitive</code>; primitive, collection, and structural types</td>
+<td>Set the same variable in two places and see which wins; try <code>terraform output</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>4e</td>
+<td>Template strings, conditionals, <code>for</code> expressions, splats, <code>dynamic</code> blocks, <code>locals</code>; common functions</td>
+<td>Experiment in <code>terraform console</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>4f (new in 004)</strong></td>
+<td>Implicit vs. explicit dependencies; <code>depends_on</code>; <code>create_before_destroy</code>; <code>prevent_destroy</code>, <code>ignore_changes</code>, <code>replace_triggered_by</code></td>
+<td>Force a replacement with and without <code>create_before_destroy</code> and compare the symbols</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>4g and 4h (new in 004)</strong></td>
+<td>Variable <code>validation</code>, <code>precondition</code>, <code>postcondition</code>, <code>check</code> blocks and warning vs. error behavior; <code>sensitive</code> vs. ephemeral variables and resources; write-only arguments; Vault; secrets hygiene</td>
+<td>Add a validation rule and a <code>check</code> block; trigger each failure and read the message</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Objective 5 (5a–5b)</td>
+<td>Module sources (local, registry, Git, HTTP/S3/GCS); pinning Git with <code>?ref=</code>; variable scope within modules</td>
+<td>Call a local module and pass inputs</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Review</td>
+<td>Revisit Week 2 misses; rebuild the custom-conditions table from memory</td>
+<td>All due cards</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>End-of-week check:</strong> You can say where each custom condition lives, when it runs, and whether failure stops the run, and you can explain why <code>sensitive = true</code> does not keep a value out of state.</p>
+<hr />
+<h2 id="week-3--modules-state-maintenance-and-hcp-terraform-objectives-58">Week 3 · Modules, state, maintenance, and HCP Terraform (Objectives 5–8)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+<th>Study tasks</th>
+<th>Hands-on / recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Objective 5 (5c–5d)</td>
+<td>Using modules in configuration; reading child outputs as <code>module.&lt;NAME&gt;.&lt;OUTPUT&gt;</code>; passing providers; <code>count</code>, <code>for_each</code>, <code>depends_on</code> on modules; module versions and why they are not in the lock file</td>
+<td>Output a child module value from the root module</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Objective 6 (6a–6b)</td>
+<td>The local backend and <code>terraform.tfstate.backup</code>; state locking behavior; <code>-lock=false</code>; <code>force-unlock</code></td>
+<td>Inspect the state file and backup after an apply</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Objective 6 (6c–6d)</td>
+<td>Remote state with the <code>backend</code> block; one backend only; <code>init -migrate-state</code>; <code>-backend-config</code>; drift; refresh-only plans and applies</td>
+<td>Change a managed object outside Terraform, then run <code>plan</code> and <code>plan -refresh-only</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Objective 7 (7a–7b)</td>
+<td><code>import</code> blocks, <code>-generate-config-out</code>, legacy <code>terraform import</code>; <code>moved</code> and <code>removed</code> blocks; <code>terraform state list</code>, <code>show</code>, <code>mv</code>, <code>rm</code>, <code>pull</code>, <code>push</code></td>
+<td>Use <code>terraform state list</code> and <code>state show</code> on your practice configuration</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Objective 7 (7c)</td>
+<td><code>TF_LOG</code> levels; <code>TF_LOG_CORE</code>, <code>TF_LOG_PROVIDER</code>, <code>TF_LOG_PATH</code>; when to enable logging; sensitive data in logs</td>
+<td>Run a plan with <code>TF_LOG=DEBUG</code> and skim the output, then <code>unset TF_LOG</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Objective 8 (8a–8b)</td>
+<td>HCP Terraform workspaces and runs; VCS-, CLI-, and API-driven workflows; remote, agent, and local execution modes; teams, private registry, policy enforcement levels, health assessments, variable sets</td>
+<td>Objective 8 flashcards</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Review</td>
+<td>Revisit Week 3 misses; rebuild the state and import tables from memory</td>
+<td>All due cards</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>End-of-week check:</strong> You can explain the difference between state and a backend, between refresh-only and a normal apply, and between the <code>import</code> block and <code>terraform import</code>.</p>
+<hr />
+<h2 id="week-4--finish-hcp-terraform-then-mixed-review">Week 4 · Finish HCP Terraform, then mixed review</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+<th>Study tasks</th>
+<th>Recall practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>8c (new in 004)</strong></td>
+<td>Projects grouping workspaces; project-level team permissions inherited by workspaces; variable sets at organization, project, and workspace scope; run triggers between workspaces</td>
+<td>Objective 8 flashcards</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8d</td>
+<td><code>terraform login</code>; connecting with a <code>cloud</code> block or the <code>remote</code> backend; VCS connections; dynamic provider credentials with OIDC; migrating local state to HCP Terraform; CLI workspaces vs. HCP Terraform workspaces</td>
+<td>Explain each integration option aloud</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mixed review: Objectives 1–4</td>
+<td>Work through your miss log for Objectives 1–4; redo the provider, command, and configuration tables from memory</td>
+<td>Objectives 1–4 cards</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mixed review: Objectives 5–8</td>
+<td>Work through your miss log for Objectives 5–8; revisit 4f, 4g, 4h, and 8c</td>
+<td>Objectives 5–8 cards</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Confusable pairs</td>
+<td>Review the confusable-pairs table in the <a href="quick-reference-tables.html">quick-reference tables</a>; practice explaining each contrast in a scenario</td>
+<td>All due cards</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Full practice and final check</td>
+<td>Try the official sample questions to see the question format, under timed conditions; tag every miss by objective; review the official content list for gaps</td>
+<td>All due cards</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Light review</td>
+<td>Skim the <a href="quick-reference-tables.html">quick-reference tables</a>, review remaining misses, and rest before exam day</td>
+<td>Light review only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>End-of-week check:</strong> Every sub-objective on the official list is ticked, and your miss log contains only items you have since re-answered correctly.</p>
+<hr />
+<h2 id="spaced-repetition-tips">Spaced repetition tips</h2>
+<ul>
+<li><strong>Review every day, even on busy days.</strong> Ten minutes of due cards keeps memories from fading.</li>
+<li><strong>Make cards that ask one thing.</strong> "<code>check</code> vs. <code>precondition</code>: which one stops the run?" is better than "Explain custom conditions."</li>
+<li><strong>Write cards for contrasts.</strong> Most confusion comes from similar commands and arguments, so make cards that force you to choose between them.</li>
+<li><strong>Turn misses into cards.</strong> Every item in your miss log should become a card or a short note you revisit.</li>
+<li><strong>Don't just recognize answers.</strong> If you can only pick the right answer from options, practice recalling it with no options, and confirm it by running the command.</li>
+</ul>
+<hr />
+<h2 id="free-practice-resources">Free practice resources</h2>
+<ul>
+<li><a href="https://certatlas.apps.grok.bot">CertAtlas study hub</a></li>
+</ul>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by HashiCorp, Inc. or IBM. "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc. Original study content only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by HashiCorp, Inc. or IBM.</strong> "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published Terraform Associate (004) exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/hashicorp-terraform-associate-004-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>

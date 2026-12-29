@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Associate (004) Sample Flashcards: 16 Active-Recall Prompts | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for HashiCorp Terraform Associate 004: Terraform Associate (004) Sample Flashcards: 16 Active-Recall Prompts.">
+<link rel="canonical" href="https://certatlas-study.github.io/hashicorp-terraform-associate-004-study-guide/docs/sample-flashcards.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · HashiCorp Terraform Associate 004</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html">Quick reference</a><a href="sample-flashcards.html" aria-current="page">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="terraform-associate-004-sample-flashcards-16-active-recall-prompts">Terraform Associate (004) Sample Flashcards: 16 Active-Recall Prompts</h1>
+<p>Sixteen original recall prompts for HashiCorp Certified: Terraform Associate (004), two for each objective. Read the question, answer it in your own words (out loud or on paper), then click <strong>Show answer</strong> to check yourself. Mark any prompt you missed and come back to it the next day.</p>
+<p>These are study prompts written for this guide. They are <strong>not</strong> exam questions.</p>
+<p><a href="../index.html">Back to README</a> · <a href="quick-reference-tables.html">Quick-reference tables</a> · <a href="study-roadmap-4-weeks.html">4-week roadmap</a></p>
+<hr />
+<h2 id="objective-1--infrastructure-as-code-iac-with-terraform">Objective 1 · Infrastructure as Code (IaC) with Terraform</h2>
+<h3 id="1-declarative-vs-imperative">1. Declarative vs. imperative</h3>
+<p>What does it mean that Terraform is <strong>declarative</strong>, and why does that matter for repeatability?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Declarative</strong> means you describe the desired end state of your infrastructure, and Terraform determines the steps needed to reach it. An imperative script lists the steps to run.</p>
+<p>Because the configuration describes the target state, applying it again when nothing has changed produces no changes, and the same files can be reused across environments. That is a core reason IaC gives repeatable, consistent results.</p>
+</details>
+<h3 id="2-benefits-of-iac">2. Benefits of IaC</h3>
+<p>Name three advantages of managing infrastructure as code rather than through manual console changes.</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Repeatability and consistency:</strong> the same configuration yields the same result across environments.</li>
+<li><strong>Version history and review:</strong> changes are reviewed in version control and can be rolled back.</li>
+<li><strong>Automation and speed:</strong> provisioning can run in a pipeline.</li>
+<li><strong>Documentation:</strong> the files describe the architecture.</li>
+</ul>
+<p>Terraform also uses providers so one workflow can manage multiple clouds, hybrid environments, and SaaS services.</p>
+</details>
+<h2 id="objective-2--terraform-fundamentals">Objective 2 · Terraform fundamentals</h2>
+<h3 id="3-version-constraints-and-the-lock-file">3. Version constraints and the lock file</h3>
+<p>What does <code>~&gt; 1.2</code> allow, and what does <code>.terraform.lock.hcl</code> record?</p>
+<details>
+<summary>Show answer</summary>
+<p><code>~&gt; 1.2</code> is a pessimistic constraint: it allows versions 1.2 and later 1.x releases, but not 2.0. In general, <code>~&gt;</code> lets only the right-most component increase.</p>
+<p><code>.terraform.lock.hcl</code> is written or updated by <code>terraform init</code> and records the <strong>provider</strong> versions that were selected, along with checksums. Commit it so everyone uses the same provider versions. It does <strong>not</strong> record module versions.</p>
+</details>
+<h3 id="4-provider-aliases">4. Provider aliases</h3>
+<p>A configuration needs resources in two AWS regions. How do you set this up, and how does a resource choose the second region?</p>
+<details>
+<summary>Show answer</summary>
+<p>Add a second <code>provider "aws"</code> block with an <code>alias</code>, for example <code>alias = "west"</code> and <code>region = "us-west-2"</code>. A resource selects it with the <code>provider</code> meta-argument, for example <code>provider = aws.west</code>. Resources without that argument use the default (unaliased) configuration.</p>
+<p>Different providers, such as AWS plus a DNS provider, simply each get their own <code>provider</code> block.</p>
+</details>
+<h2 id="objective-3--core-terraform-workflow">Objective 3 · Core Terraform workflow</h2>
+<h3 id="5-validate-vs-plan">5. validate vs. plan</h3>
+<p>What does <code>terraform validate</code> check that <code>terraform plan</code> also checks, and what can only <code>plan</code> tell you?</p>
+<details>
+<summary>Show answer</summary>
+<p><code>terraform validate</code> checks that the configuration is syntactically valid and internally consistent: argument names, types, and references. It needs an initialized directory but does not contact remote APIs, so it cannot confirm credentials or provider-side limits.</p>
+<p><code>terraform plan</code> refreshes state, compares configuration with state and real infrastructure, and shows which creates, updates, replacements, and destroys would happen.</p>
+</details>
+<h3 id="6-reading-plan-symbols">6. Reading plan symbols</h3>
+<p>In plan output, what do <code>~</code>, <code>-/+</code>, and <code>+/-</code> mean?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><code>~</code> updates an existing object in place.</li>
+<li><code>-/+</code> replaces the object: destroy the old one, then create the new one.</li>
+<li><code>+/-</code> also replaces the object, but creates the new one <strong>before</strong> destroying the old one, which happens when <code>create_before_destroy</code> is enabled.</li>
+</ul>
+<p>For comparison, <code>+</code> is a create and <code>-</code> is a destroy.</p>
+</details>
+<h2 id="objective-4--terraform-configuration">Objective 4 · Terraform configuration</h2>
+<h3 id="7-depends_on-and-create_before_destroy-4f">7. depends_on and create_before_destroy (4f)</h3>
+<p>When should you use <code>depends_on</code>, and what does <code>create_before_destroy</code> change?</p>
+<details>
+<summary>Show answer</summary>
+<p>Terraform normally infers dependencies from references between blocks. Use <strong><code>depends_on</code></strong> only when a real ordering requirement exists that no expression expresses, for example when an IAM policy must exist before an application starts.</p>
+<p><strong><code>create_before_destroy</code></strong> reverses replacement order: the new object is created before the old one is destroyed, which reduces downtime. The object type must allow the old and new objects to coexist, and the behavior propagates to dependencies.</p>
+</details>
+<h3 id="8-custom-conditions-and-secrets-4g4h">8. Custom conditions and secrets (4g–4h)</h3>
+<p>How does a failed <code>check</code> block differ from a failed <code>precondition</code>, and how does an ephemeral value differ from <code>sensitive = true</code>?</p>
+<details>
+<summary>Show answer</summary>
+<p>A failed <strong><code>check</code></strong> block produces a <strong>warning</strong> and does not stop the run. A failed <strong><code>precondition</code></strong> (like variable <code>validation</code> and <code>postcondition</code>) is an <strong>error</strong> and stops the run.</p>
+<p><strong><code>sensitive = true</code></strong> only redacts a value in CLI and UI output; the value is still stored in state and plan files. An <strong>ephemeral</strong> value is available only during the current operation and is not stored in state or plan. Write-only arguments similarly send a value to the provider without persisting it.</p>
+</details>
+<h2 id="objective-5--terraform-modules">Objective 5 · Terraform modules</h2>
+<h3 id="9-module-sources">9. Module sources</h3>
+<p>Which module sources support the <code>version</code> argument, and how do you pin a Git module?</p>
+<details>
+<summary>Show answer</summary>
+<p>The <code>version</code> argument works for <strong>registry</strong> modules, such as <code>terraform-aws-modules/vpc/aws</code>. Local paths (starting with <code>./</code> or <code>../</code>) do not use it.</p>
+<p>For Git sources, pin a tag, branch, or commit with <code>?ref=</code>, for example <code>git::https://example.com/net.git?ref=v1.2.0</code>. Use <code>//</code> to select a subdirectory.</p>
+</details>
+<h3 id="10-module-scope">10. Module scope</h3>
+<p>Can the root module read a resource inside a child module directly? How do values move in and out of a module?</p>
+<details>
+<summary>Show answer</summary>
+<p>No. A child module sees only its own input variables, and the caller passes values as arguments in the <code>module</code> block.</p>
+<p>The root module can read only the child's <strong>outputs</strong>, using <code>module.&lt;NAME&gt;.&lt;OUTPUT&gt;</code>. Module selections are not stored in the dependency lock file, so pin registry module versions for reproducibility.</p>
+</details>
+<h2 id="objective-6--terraform-state-management">Objective 6 · Terraform state management</h2>
+<h3 id="11-state-locking">11. State locking</h3>
+<p>What happens if Terraform cannot acquire a state lock, and when is <code>terraform force-unlock</code> appropriate?</p>
+<details>
+<summary>Show answer</summary>
+<p>If the backend supports locking, Terraform locks state automatically during operations that could write state. If it cannot acquire the lock, the operation stops, which prevents two writers from corrupting state.</p>
+<p><code>terraform force-unlock LOCK_ID</code> removes a stuck lock. Use it only for a lock you created, and only when automatic unlocking failed. <code>-lock=false</code> disables locking and is not recommended.</p>
+</details>
+<h3 id="12-drift-and-refresh-only">12. Drift and refresh-only</h3>
+<p>What is drift, and what is the difference between <code>plan -refresh-only</code> and a normal <code>apply</code>?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Drift</strong> means real infrastructure changed outside Terraform.</p>
+<p><code>terraform plan -refresh-only</code> shows how state would change to match reality, and <code>terraform apply -refresh-only</code> updates state only, without changing infrastructure. A normal <code>apply</code> changes infrastructure to match the configuration. <code>ignore_changes</code> can tell Terraform to accept known external changes to specific arguments.</p>
+</details>
+<h2 id="objective-7--maintain-infrastructure-with-terraform">Objective 7 · Maintain infrastructure with Terraform</h2>
+<h3 id="13-import-block-vs-terraform-import">13. import block vs. terraform import</h3>
+<p>How does the <code>import</code> block differ from the <code>terraform import</code> command?</p>
+<details>
+<summary>Show answer</summary>
+<p>The <strong><code>import</code> block</strong> (Terraform 1.5+) is declarative: it is planned and applied like other changes, can be reviewed in version control, and supports <code>for_each</code>. With <code>terraform plan -generate-config-out=FILE</code>, Terraform can generate configuration for imported objects that have no matching <code>resource</code> block.</p>
+<p><strong><code>terraform import</code></strong> is the legacy CLI command. It imports one object into state, requires the <code>resource</code> block to already exist, and does not generate configuration.</p>
+</details>
+<h3 id="14-state-commands-and-logging">14. State commands and logging</h3>
+<p>What is the difference between <code>terraform state rm</code> and destroying a resource, and when should you enable <code>TF_LOG</code>?</p>
+<details>
+<summary>Show answer</summary>
+<p><code>terraform state rm</code> <strong>forgets</strong> an item: it removes it from state but leaves the real object untouched. Destroying a resource removes the real object.</p>
+<p>Enable verbose logging with <code>TF_LOG</code> (levels <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code>, <code>WARN</code>, <code>ERROR</code>) for crashes, unexpected provider errors, or suspected bugs, not routine runs. <code>TF_LOG_PATH</code> writes logs to a file but needs logging enabled to have an effect. Logs can contain sensitive values.</p>
+</details>
+<h2 id="objective-8--hcp-terraform">Objective 8 · HCP Terraform</h2>
+<h3 id="15-projects-and-workspaces-8c">15. Projects and workspaces (8c)</h3>
+<p>How do projects relate to workspaces in HCP Terraform, and what are run triggers?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Projects</strong> group workspaces. Team permissions can be granted at the project level and are inherited by the workspaces in that project.</p>
+<p><strong>Run triggers</strong> queue a run in one workspace after a successful apply in a source workspace, which links related workspaces. Variable sets can apply shared variables to an organization, selected projects, or selected workspaces.</p>
+</details>
+<h3 id="16-cli-workspaces-vs-hcp-terraform-workspaces">16. CLI workspaces vs. HCP Terraform workspaces</h3>
+<p>How is <code>terraform workspace new dev</code> different from an HCP Terraform workspace?</p>
+<details>
+<summary>Show answer</summary>
+<p><code>terraform workspace new dev</code> creates a <strong>CLI workspace</strong>: multiple separate states kept within one backend or working directory.</p>
+<p>An <strong>HCP Terraform workspace</strong> is a managed unit with its own variables, state and state history, permissions, and runs. The similar names are a common source of confusion, so check which one a question describes.</p>
+</details>
+<hr />
+<h2 id="keep-practicing">Keep practicing</h2>
+<ul>
+<li>Browse the <a href="https://certatlas.apps.grok.bot">CertAtlas study hub</a>.</li>
+<li>Follow the <a href="study-roadmap-4-weeks.html">4-week roadmap</a> to schedule reviews.</li>
+</ul>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by HashiCorp, Inc. or IBM. "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc. Original study prompts only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by HashiCorp, Inc. or IBM.</strong> "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published Terraform Associate (004) exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/hashicorp-terraform-associate-004-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>
