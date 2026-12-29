@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashiCorp Terraform Associate (004) Study Guide | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for HashiCorp Terraform Associate 004: HashiCorp Terraform Associate (004) Study Guide.">
+<link rel="canonical" href="https://certatlas-study.github.io/hashicorp-terraform-associate-004-study-guide/">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">CertAtlas · HashiCorp Terraform Associate 004</a>
+<nav aria-label="Study guide"><a href="index.html" aria-current="page">Home</a><a href="docs/quick-reference-tables.html">Quick reference</a><a href="docs/sample-flashcards.html">Sample flashcards</a><a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a></nav></header>
+<main id="content">
+<h1 id="hashicorp-terraform-associate-004-study-guide">HashiCorp Terraform Associate (004) Study Guide</h1>
+<p>A free, original study guide for the <strong>HashiCorp Certified: Terraform Associate (004)</strong> exam, which tests <strong>Terraform 1.12</strong>. It has a checklist of all 8 objectives and 37 sub-objectives, quick-reference tables, self-quiz flashcards you can use right here on GitHub, and a 4-week study plan.</p>
+<p>Everything here is written as an <strong>unofficial study aid</strong>. It is meant to sit alongside the official exam content list and hands-on practice with Terraform, not replace them.</p>
+<hr />
+<h2 id="exam-snapshot-terraform-associate-004">Exam snapshot: Terraform Associate (004)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exam</td>
+<td>HashiCorp Certified: Terraform Associate (004)</td>
+</tr>
+<tr>
+<td>Terraform version tested</td>
+<td>Terraform 1.12</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Online proctored</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>English</td>
+</tr>
+<tr>
+<td>Question types</td>
+<td>True/false, multiple choice, and multiple answer</td>
+</tr>
+<tr>
+<td>Objectives</td>
+<td>8 objectives, 37 sub-objectives</td>
+</tr>
+<tr>
+<td>Objective weights</td>
+<td>Not published by HashiCorp</td>
+</tr>
+<tr>
+<td>Number of questions</td>
+<td>Not published by HashiCorp</td>
+</tr>
+<tr>
+<td>Passing score</td>
+<td>Not published by HashiCorp</td>
+</tr>
+<tr>
+<td>Exam price</td>
+<td>$70.50 USD</td>
+</tr>
+<tr>
+<td>Credential validity</td>
+<td>2 years</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Always confirm current exam details and objectives on HashiCorp's official certification page before you book.</p>
+</blockquote>
+<hr />
+<h2 id="what-changed-from-003-to-004">What changed from 003 to 004</h2>
+<p>004 keeps the same eight objective areas as 003 and adds four sub-objectives. If you studied from 003 material, make sure these are covered:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Sub-objective</th>
+<th>Topic</th>
+<th>What to be able to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4f</strong></td>
+<td>Dependencies: <code>depends_on</code> and <code>create_before_destroy</code></td>
+<td>Tell implicit dependencies (created by references) from explicit ones (<code>depends_on</code>), and explain when <code>create_before_destroy</code> changes replacement order and what it requires</td>
+</tr>
+<tr>
+<td><strong>4g</strong></td>
+<td>Custom conditions</td>
+<td>Know where variable <code>validation</code>, <code>precondition</code>, <code>postcondition</code>, and <code>check</code> blocks live, when each runs, and that a failed <code>check</code> is a warning while the others stop the run</td>
+</tr>
+<tr>
+<td><strong>4h</strong></td>
+<td>Sensitive data, Vault, ephemeral values and write-only arguments</td>
+<td>Explain why <code>sensitive = true</code> still leaves a value in state, and how ephemeral values and write-only arguments keep secrets out of state and plan files</td>
+</tr>
+<tr>
+<td><strong>8c</strong></td>
+<td>Organize and use HCP Terraform workspaces and projects</td>
+<td>Describe how projects group workspaces, how project-level team permissions are inherited, and how variable sets and run triggers work across workspaces</td>
+</tr>
+</tbody>
+</table></div>
+<p>004 also tests Terraform 1.12 and includes HCP Terraform content.</p>
+<hr />
+<h2 id="the-8-objectives-and-37-sub-objectives-study-checklist">The 8 objectives and 37 sub-objectives: study checklist</h2>
+<p>HashiCorp does not publish objective weights, so this guide does not rank objectives by exam weight. Objectives with more sub-objectives, and objectives you cannot yet do hands-on, deserve more of your time.</p>
+<h3 id="1--infrastructure-as-code-iac-with-terraform">1 · Infrastructure as Code (IaC) with Terraform</h3>
+<ul>
+<li><strong>1a</strong> Explain what IaC is</li>
+<li><strong>1b</strong> Describe the advantages of IaC patterns</li>
+<li><strong>1c</strong> Explain how Terraform manages multi-cloud, hybrid cloud, and service-agnostic workflows</li>
+</ul>
+<h3 id="2--terraform-fundamentals">2 · Terraform fundamentals</h3>
+<ul>
+<li><strong>2a</strong> Install and version Terraform providers</li>
+<li><strong>2b</strong> Describe how Terraform uses providers</li>
+<li><strong>2c</strong> Write Terraform configuration using multiple providers</li>
+<li><strong>2d</strong> Explain how Terraform uses and manages state</li>
+</ul>
+<h3 id="3--core-terraform-workflow">3 · Core Terraform workflow</h3>
+<ul>
+<li><strong>3a</strong> Describe the Terraform workflow</li>
+<li><strong>3b</strong> Initialize a Terraform working directory (<code>terraform init</code>)</li>
+<li><strong>3c</strong> Validate a Terraform configuration (<code>terraform validate</code>)</li>
+<li><strong>3d</strong> Generate and review an execution plan for Terraform (<code>terraform plan</code>)</li>
+<li><strong>3e</strong> Apply changes to infrastructure with Terraform (<code>terraform apply</code>)</li>
+<li><strong>3f</strong> Destroy Terraform-managed infrastructure (<code>terraform destroy</code>)</li>
+<li><strong>3g</strong> Apply formatting and style adjustments to a configuration (<code>terraform fmt</code>)</li>
+</ul>
+<h3 id="4--terraform-configuration">4 · Terraform configuration</h3>
+<ul>
+<li><strong>4a</strong> Use and differentiate <code>resource</code> and <code>data</code> blocks</li>
+<li><strong>4b</strong> Refer to resource attributes and create cross-resource references</li>
+<li><strong>4c</strong> Use variables and outputs</li>
+<li><strong>4d</strong> Understand and use complex types</li>
+<li><strong>4e</strong> Write dynamic configuration using expressions and functions</li>
+<li><strong>4f</strong> Define resource dependencies in configuration (<code>depends_on</code> and <code>create_before_destroy</code> lifecycle rules) — <em>new in 004</em></li>
+<li><strong>4g</strong> Validate configuration using custom conditions — <em>new in 004</em></li>
+<li><strong>4h</strong> Understand best practices for managing sensitive data, including secrets management with Vault (new in 004: ephemeral values and write-only arguments) — <em>new in 004</em></li>
+</ul>
+<h3 id="5--terraform-modules">5 · Terraform modules</h3>
+<ul>
+<li><strong>5a</strong> Explain how Terraform sources modules</li>
+<li><strong>5b</strong> Describe variable scope within modules</li>
+<li><strong>5c</strong> Use modules in configuration</li>
+<li><strong>5d</strong> Manage module versions</li>
+</ul>
+<h3 id="6--terraform-state-management">6 · Terraform state management</h3>
+<ul>
+<li><strong>6a</strong> Describe the local backend</li>
+<li><strong>6b</strong> Describe state locking</li>
+<li><strong>6c</strong> Configure remote state using the <code>backend</code> block</li>
+<li><strong>6d</strong> Manage resource drift and Terraform state</li>
+</ul>
+<h3 id="7--maintain-infrastructure-with-terraform">7 · Maintain infrastructure with Terraform</h3>
+<ul>
+<li><strong>7a</strong> Import existing infrastructure into your Terraform workspace</li>
+<li><strong>7b</strong> Use the CLI to inspect state (<code>terraform state &lt;subcommand&gt;</code>)</li>
+<li><strong>7c</strong> Describe when and how to use verbose logging</li>
+</ul>
+<h3 id="8--hcp-terraform">8 · HCP Terraform</h3>
+<ul>
+<li><strong>8a</strong> Use HCP Terraform to create infrastructure</li>
+<li><strong>8b</strong> Describe HCP Terraform collaboration and governance features</li>
+<li><strong>8c</strong> Describe how to organize and use HCP Terraform workspaces and projects — <em>new in 004</em></li>
+<li><strong>8d</strong> Configure and use HCP Terraform integration</li>
+</ul>
+<h3 id="study-tips">Study tips</h3>
+<ul>
+<li><strong>Practice in a terminal, not only on paper.</strong> Run <code>init</code>, <code>plan</code>, <code>apply</code>, and <code>destroy</code> on a small configuration, and read the plan symbols yourself.</li>
+<li><strong>Learn comparisons, not just definitions.</strong> Many questions hinge on telling two similar things apart: <code>validate</code> vs. <code>fmt</code>, <code>sensitive</code> vs. ephemeral, <code>check</code> vs. <code>precondition</code>, CLI workspaces vs. HCP Terraform workspaces, <code>import</code> block vs. <code>terraform import</code>.</li>
+<li><strong>Review daily with spaced repetition.</strong> Short daily reviews beat long cram sessions. See the <a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a>.</li>
+<li><strong>Practice explaining each answer out loud.</strong> If you can't say <em>why</em> a command or argument fits a scenario, flag it for another pass.</li>
+</ul>
+<hr />
+<h2 id="whats-in-this-repository">What's in this repository</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/quick-reference-tables.html">docs/quick-reference-tables.md</a></td>
+<td>Scannable tables: providers and version constraints, workflow commands and plan symbols, variables and types, dependencies and lifecycle, custom conditions, sensitive data, modules, state and backends, import and logging, and HCP Terraform</td>
+</tr>
+<tr>
+<td><a href="docs/sample-flashcards.html">docs/sample-flashcards.md</a></td>
+<td>16 original active-recall prompts (2 per objective) with click-to-reveal answers, so you can quiz yourself on GitHub</td>
+</tr>
+<tr>
+<td><a href="docs/study-roadmap-4-weeks.html">docs/study-roadmap-4-weeks.md</a></td>
+<td>A day-by-day 4-week plan that walks through all 37 sub-objectives and combines hands-on practice with spaced repetition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="suggested-way-to-use-it">Suggested way to use it</h3>
+<ol>
+<li>Read the <a href="docs/study-roadmap-4-weeks.html">4-week roadmap</a> and adjust the hours to your schedule.</li>
+<li>Keep the <a href="docs/quick-reference-tables.html">quick-reference tables</a> open while you study each objective.</li>
+<li>End each study session with the <a href="docs/sample-flashcards.html">sample flashcards</a> for the objective you covered, answering before you reveal.</li>
+<li>In the final week, mix all objectives and revisit anything you got wrong.</li>
+</ol>
+<hr />
+<h2 id="free-sample">Free sample</h2>
+<ul>
+<li><strong>90 free Anki cards on AnkiWeb:</strong> <a href="https://ankiweb.net/shared/info/134890689">https://ankiweb.net/shared/info/134890689</a></li>
+<li><strong>CertAtlas study hub:</strong> <a href="https://certatlas.apps.grok.bot">https://certatlas.apps.grok.bot</a></li>
+</ul>
+<hr />
+<h2 id="contributing">Contributing</h2>
+<p>Found a typo or a term that could be explained more clearly? Issues and pull requests that improve accuracy or clarity are welcome. Please don't submit exam questions, recalled exam content, or copyrighted material.</p>
+<h2 id="license">License</h2>
+<p>The original study content in this repository is released under the <a href="LICENSE">MIT License</a>. The license does not grant any rights to HashiCorp trademarks.</p>
+<hr />
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by HashiCorp, Inc. or IBM.</strong> "HashiCorp" and "Terraform" are trademarks of HashiCorp, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published Terraform Associate (004) exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p>
+</main>
+<footer>
+<h2>Optional downloads from CertAtlas</h2><p>CertAtlas created this free study guide and offers optional downloads for the same exam.</p><ul><li><a href="https://certatlas.gumroad.com/l/terraform-004-sample">Free sample download</a> ($0+, pay what you want)</li><li><a href="https://certatlas.gumroad.com/l/terraform-004">Complete bundle</a> ($19 USD)</li></ul><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/hashicorp-terraform-associate-004-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>
